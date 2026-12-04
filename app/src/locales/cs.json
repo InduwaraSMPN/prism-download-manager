@@ -1343,5 +1343,18 @@
   "Prism and its browser extension speak Japanese.": "Prism i jeho rozšíření do prohlížeče mluví japonsky.",
   "AI agents and the command line, Start all, selecting by dragging and Japanese.": "AI agenti a příkazový řádek, Spustit vše, výběr tažením a japonština.",
   "Set it up": "Nastavit",
-  "Stops the download and closes this window. It stays in the list, to resume or delete it there.": "Zastaví stahování a zavře toto okno. Stahování zůstane v seznamu, kde ho můžete obnovit nebo smazat."
+  "Stops the download and closes this window. It stays in the list, to resume or delete it there.": "Zastaví stahování a zavře toto okno. Stahování zůstane v seznamu, kde ho můžete obnovit nebo smazat.",
+  "Networks": "Sítě",
+  "Download over Wi-Fi, Ethernet and a tethered phone at the same time — Prism spreads each download's connections over the networks you pick.": "Stahujte přes Wi-Fi, Ethernet a připojený telefon zároveň — Prism rozdělí spojení každého stahování mezi sítě, které vyberete.",
+  "Download over several networks": "Stahovat přes více sítí",
+  "New downloads share their connections between the selected networks": "Nová stahování rozdělí svá spojení mezi vybrané sítě",
+  "Wi-Fi": "Wi-Fi",
+  "Ethernet": "Ethernet",
+  "USB tethering": "USB tethering",
+  "Virtual": "Virtuální",
+  "Refresh": "Obnovit",
+  "Looking for networks…": "Hledám sítě…",
+  "No network connections found": "Nenalezena žádná síťová připojení",
+  "Look for networks again": "Znovu vyhledat sítě",
+  "A download through a proxy keeps one connection.": "Stahování přes proxy zůstane na jednom připojení."
 }

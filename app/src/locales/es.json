@@ -1319,5 +1319,18 @@
   "Prism and its browser extension speak Japanese.": "Prism y su extensión del navegador hablan japonés.",
   "AI agents and the command line, Start all, selecting by dragging and Japanese.": "Agentes de IA y línea de comandos, Iniciar todo, seleccionar arrastrando y japonés.",
   "Set it up": "Configurarlo",
-  "Stops the download and closes this window. It stays in the list, to resume or delete it there.": "Detiene la descarga y cierra esta ventana. La descarga sigue en la lista, donde puedes reanudarla o borrarla."
+  "Stops the download and closes this window. It stays in the list, to resume or delete it there.": "Detiene la descarga y cierra esta ventana. La descarga sigue en la lista, donde puedes reanudarla o borrarla.",
+  "Networks": "Redes",
+  "Download over Wi-Fi, Ethernet and a tethered phone at the same time — Prism spreads each download's connections over the networks you pick.": "Descarga por Wi-Fi, Ethernet y un teléfono conectado a la vez: Prism reparte las conexiones de cada descarga entre las redes que elijas.",
+  "Download over several networks": "Descargar por varias redes",
+  "New downloads share their connections between the selected networks": "Las descargas nuevas reparten sus conexiones entre las redes seleccionadas",
+  "Wi-Fi": "Wi-Fi",
+  "Ethernet": "Ethernet",
+  "USB tethering": "Anclaje USB",
+  "Virtual": "Virtual",
+  "Refresh": "Actualizar",
+  "Looking for networks…": "Buscando redes…",
+  "No network connections found": "No se encontraron conexiones de red",
+  "Look for networks again": "Volver a buscar redes",
+  "A download through a proxy keeps one connection.": "Una descarga a través de un proxy mantiene una sola conexión."
 }

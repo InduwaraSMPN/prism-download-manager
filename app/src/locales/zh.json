@@ -1271,5 +1271,18 @@
   "Prism and its browser extension speak Japanese.": "Prism 及其浏览器扩展现已支持日语。",
   "AI agents and the command line, Start all, selecting by dragging and Japanese.": "AI 智能体与命令行、全部开始、拖动选择和日语。",
   "Set it up": "去设置",
-  "Stops the download and closes this window. It stays in the list, to resume or delete it there.": "停止下载并关闭此窗口。下载仍保留在列表中，可在那里继续或删除。"
+  "Stops the download and closes this window. It stays in the list, to resume or delete it there.": "停止下载并关闭此窗口。下载仍保留在列表中，可在那里继续或删除。",
+  "Networks": "网络",
+  "Download over Wi-Fi, Ethernet and a tethered phone at the same time — Prism spreads each download's connections over the networks you pick.": "同时通过 Wi-Fi、以太网和连接的手机下载 — Prism 会把每个下载的连接分配到你所选的网络。",
+  "Download over several networks": "通过多个网络下载",
+  "New downloads share their connections between the selected networks": "新下载会在所选网络之间分配连接",
+  "Wi-Fi": "Wi-Fi",
+  "Ethernet": "以太网",
+  "USB tethering": "USB 网络共享",
+  "Virtual": "虚拟",
+  "Refresh": "刷新",
+  "Looking for networks…": "正在查找网络…",
+  "No network connections found": "未找到网络连接",
+  "Look for networks again": "重新查找网络",
+  "A download through a proxy keeps one connection.": "通过代理的下载只使用一个连接。"
 }

@@ -16,7 +16,7 @@ import { openUrl, REPO_URL } from "../../lib/links";
 import { categoryIcon, displayName } from "../../lib/present";
 import { COMPLETE_SOUNDS, SOUND_FILE_EXTENSIONS } from "../../lib/sounds";
 import { playSound, useApp } from "../../lib/store";
-import type { Settings } from "../../lib/types";
+import type { NetworkKind, NetworkStatus, Settings } from "../../lib/types";
 import { attempt, toast, useUi } from "../../lib/ui";
 import { copyText, pickFile, pickFolder, pickSavePath } from "../../lib/win";
 import { scheduleSummary } from "./SchedulerSheet";
@@ -33,6 +33,7 @@ export const SECTIONS: Section[] = (
     { id: "appearance", label: tk("Appearance"), icon: "sun" },
     { id: "downloads", label: tk("Downloads"), icon: "download" },
     { id: "connection", label: tk("Connection"), icon: "globe" },
+    { id: "networks", label: tk("Networks"), icon: "activity" },
     { id: "proxy", label: tk("Proxy"), icon: "proxy" },
     { id: "speed", label: tk("Speed & queues"), icon: "speed-limiter" },
     { id: "capture", label: tk("File types & capture"), icon: "filter", group: true },
@@ -227,6 +228,72 @@ const Toggle = ({ title, hint, value, onChange }: { title: string; hint?: string
     <Switch checked={value} label={title} onChange={onChange} />
   </Row>
 );
+
+/** A connection's kind, in the UI's words. */
+const NETWORK_KINDS: Record<NetworkKind, string> = {
+  wifi: tk("Wi-Fi"),
+  ethernet: tk("Ethernet"),
+  usb: tk("USB tethering"),
+  bridge: tk("Virtual"),
+  other: tk("Other"),
+};
+
+/** Settings › Networks: downloading over several internet connections at once. */
+function Networks({ s }: { s: Settings }) {
+  const [list, setList] = useState<NetworkStatus[] | null>(null);
+  const [busy, setBusy] = useState(false);
+  const load = () => {
+    setBusy(true);
+    void api.networks().then(
+      (nets) => {
+        setList(nets);
+        setBusy(false);
+      },
+      () => {
+        setList([]);
+        setBusy(false);
+      },
+    );
+  };
+  useEffect(load, []);
+  const nets = list ?? [];
+  const on = s.networks.enabled;
+  const selected = new Set(s.networks.selected);
+  const pick = (id: string, v: boolean) => {
+    const next = new Set(s.networks.selected);
+    if (v) next.add(id);
+    else next.delete(id);
+    save({ networks: { selected: [...next] } });
+  };
+  return (
+    <>
+      <p className="lead">{t("Download over Wi-Fi, Ethernet and a tethered phone at the same time — Prism spreads each download's connections over the networks you pick.")}</p>
+      <Group>
+        <Toggle
+          title={t("Download over several networks")}
+          hint={t("New downloads share their connections between the selected networks")}
+          value={on}
+          onChange={(v) => save({ networks: { enabled: v, ...(v && !s.networks.selected.length ? { selected: nets.map((n) => n.id) } : {}) } })}
+        />
+      </Group>
+      <Group title={t("Networks")}>
+        {list === null && <Row title={t("Looking for networks…")} />}
+        {list?.length === 0 && <Row title={t("No network connections found")} />}
+        {nets.map((n) => (
+          <Row key={n.id} title={n.name} hint={`${t(NETWORK_KINDS[n.kind])} · ${n.addresses.join(", ")}`}>
+            <Switch checked={selected.has(n.id)} disabled={!on} label={n.name} onChange={(v) => pick(n.id, v)} />
+          </Row>
+        ))}
+        <Row title={t("Refresh")} hint={t("Look for networks again")}>
+          <button type="button" className="btn btn--ghost" disabled={busy || list === null} onClick={load}>
+            <Icon name="refresh-url" size={14} /> {t("Refresh")}
+          </button>
+        </Row>
+      </Group>
+      {(s.proxy.mode === "http" || s.proxy.mode === "socks5") && <p className="lead">{t("A download through a proxy keeps one connection.")}</p>}
+    </>
+  );
+}
 
 function SectionBody({ id, s }: { id: string; s: Settings }) {
   switch (id) {
@@ -427,6 +494,8 @@ function SectionBody({ id, s }: { id: string; s: Settings }) {
         </Group>
         </>
       );
+    case "networks":
+      return <Networks s={s} />;
     case "proxy":
       return (
         <Group>

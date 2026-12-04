@@ -1343,5 +1343,18 @@
   "Prism and its browser extension speak Japanese.": "Prism и его расширение для браузера теперь говорят по-японски.",
   "AI agents and the command line, Start all, selecting by dragging and Japanese.": "ИИ-агенты и командная строка, «Запустить все», выбор перетаскиванием и японский.",
   "Set it up": "Настроить",
-  "Stops the download and closes this window. It stays in the list, to resume or delete it there.": "Останавливает загрузку и закрывает это окно. Загрузка остаётся в списке, где её можно продолжить или удалить."
+  "Stops the download and closes this window. It stays in the list, to resume or delete it there.": "Останавливает загрузку и закрывает это окно. Загрузка остаётся в списке, где её можно продолжить или удалить.",
+  "Networks": "Сети",
+  "Download over Wi-Fi, Ethernet and a tethered phone at the same time — Prism spreads each download's connections over the networks you pick.": "Скачивайте одновременно через Wi-Fi, Ethernet и подключённый телефон — Prism распределяет соединения каждой загрузки по выбранным сетям.",
+  "Download over several networks": "Скачивать через несколько сетей",
+  "New downloads share their connections between the selected networks": "Новые загрузки распределяют соединения между выбранными сетями",
+  "Wi-Fi": "Wi-Fi",
+  "Ethernet": "Ethernet",
+  "USB tethering": "USB-модем",
+  "Virtual": "Виртуальная",
+  "Refresh": "Обновить",
+  "Looking for networks…": "Поиск сетей…",
+  "No network connections found": "Сетевые подключения не найдены",
+  "Look for networks again": "Искать сети снова",
+  "A download through a proxy keeps one connection.": "Загрузка через прокси использует одно соединение."
 }

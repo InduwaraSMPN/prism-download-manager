@@ -74,6 +74,28 @@ export interface Progress {
   detail?: string | null;
   /** Share done (0–1) while the size isn't known (a part of a video being cut). */
   fraction?: number | null;
+  /** Bytes and speed over each internet connection of a multi-network download. */
+  networks?: NetworkProgress[];
+}
+
+/** One connection's share of a multi-network download (prism-engine's `NetworkView`). */
+export interface NetworkProgress {
+  id: string;
+  name: string;
+  kind: NetworkKind;
+  downloaded: number;
+  speed: number;
+}
+
+export type NetworkKind = "wifi" | "ethernet" | "usb" | "bridge" | "other";
+
+/** An internet connection Prism can download over (`Core::networks`). */
+export interface NetworkStatus {
+  id: string;
+  name: string;
+  kind: NetworkKind;
+  addresses: string[];
+  selected: boolean;
 }
 
 export interface SegmentInfo {
@@ -276,6 +298,8 @@ export interface Settings {
     /** Trackers added to every torrent next to its own (#175). */
     torrentTrackers?: string[];
   };
+  /** Downloading over several internet connections at once. */
+  networks: { enabled: boolean; selected: string[] };
   proxy: {
     mode: "none" | "system" | "http" | "socks5";
     address: string;

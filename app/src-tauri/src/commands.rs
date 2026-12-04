@@ -43,6 +43,12 @@ pub async fn toggle_speed_limiter(core: State<'_, Core>, app: AppHandle) -> CmdR
     Ok(on)
 }
 
+/// The machine's network interfaces and which of them Settings has picked.
+#[tauri::command]
+pub async fn networks(core: State<'_, Core>) -> CmdResult<Vec<NetworkStatus>> {
+    Ok(core.networks())
+}
+
 // ----- adding downloads ---------------------------------------------------------------------
 
 #[derive(Deserialize)]

@@ -1271,5 +1271,18 @@
   "Prism and its browser extension speak Japanese.": "Prism và tiện ích trình duyệt của nó giờ đã có tiếng Nhật.",
   "AI agents and the command line, Start all, selecting by dragging and Japanese.": "Tác tử AI và dòng lệnh, Bắt đầu tất cả, chọn bằng cách kéo và tiếng Nhật.",
   "Set it up": "Thiết lập",
-  "Stops the download and closes this window. It stays in the list, to resume or delete it there.": "Dừng tải xuống và đóng cửa sổ này. Tệp vẫn nằm trong danh sách, nơi bạn có thể tiếp tục hoặc xóa."
+  "Stops the download and closes this window. It stays in the list, to resume or delete it there.": "Dừng tải xuống và đóng cửa sổ này. Tệp vẫn nằm trong danh sách, nơi bạn có thể tiếp tục hoặc xóa.",
+  "Networks": "Mạng",
+  "Download over Wi-Fi, Ethernet and a tethered phone at the same time — Prism spreads each download's connections over the networks you pick.": "Tải xuống đồng thời qua Wi-Fi, Ethernet và điện thoại đã kết nối — Prism chia các kết nối của mỗi lượt tải cho những mạng bạn chọn.",
+  "Download over several networks": "Tải xuống qua nhiều mạng",
+  "New downloads share their connections between the selected networks": "Các lượt tải mới chia kết nối của chúng cho những mạng đã chọn",
+  "Wi-Fi": "Wi-Fi",
+  "Ethernet": "Ethernet",
+  "USB tethering": "Chia sẻ mạng qua USB",
+  "Virtual": "Ảo",
+  "Refresh": "Làm mới",
+  "Looking for networks…": "Đang tìm mạng…",
+  "No network connections found": "Không tìm thấy kết nối mạng nào",
+  "Look for networks again": "Tìm lại các mạng",
+  "A download through a proxy keeps one connection.": "Lượt tải qua proxy chỉ dùng một kết nối."
 }

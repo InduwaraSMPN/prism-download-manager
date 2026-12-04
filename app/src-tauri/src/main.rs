@@ -182,6 +182,7 @@ fn main() {
             commands::bootstrap,
             commands::update_settings,
             commands::toggle_speed_limiter,
+            commands::networks,
             commands::add_url,
             commands::get_capture,
             commands::confirm_capture,

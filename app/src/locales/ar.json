@@ -1391,5 +1391,18 @@
   "Prism and its browser extension speak Japanese.": "يتحدث Prism وإضافته للمتصفح اليابانية الآن.",
   "AI agents and the command line, Start all, selecting by dragging and Japanese.": "وكلاء الذكاء الاصطناعي وسطر الأوامر، وبدء الكل، والتحديد بالسحب، واليابانية.",
   "Set it up": "إعداده",
-  "Stops the download and closes this window. It stays in the list, to resume or delete it there.": "يوقف التنزيل ويغلق هذه النافذة. يبقى التنزيل في القائمة، حيث يمكنك استئنافه أو حذفه."
+  "Stops the download and closes this window. It stays in the list, to resume or delete it there.": "يوقف التنزيل ويغلق هذه النافذة. يبقى التنزيل في القائمة، حيث يمكنك استئنافه أو حذفه.",
+  "Networks": "الشبكات",
+  "Download over Wi-Fi, Ethernet and a tethered phone at the same time — Prism spreads each download's connections over the networks you pick.": "نزّل عبر Wi-Fi وEthernet وهاتف موصول في الوقت نفسه — يوزّع Prism اتصالات كل تنزيل على الشبكات التي تختارها.",
+  "Download over several networks": "التنزيل عبر عدة شبكات",
+  "New downloads share their connections between the selected networks": "توزّع التنزيلات الجديدة اتصالاتها على الشبكات المحددة",
+  "Wi-Fi": "Wi-Fi",
+  "Ethernet": "Ethernet",
+  "USB tethering": "مشاركة الاتصال عبر USB",
+  "Virtual": "افتراضية",
+  "Refresh": "تحديث",
+  "Looking for networks…": "جارٍ البحث عن الشبكات…",
+  "No network connections found": "لم يتم العثور على اتصالات شبكة",
+  "Look for networks again": "البحث عن الشبكات مرة أخرى",
+  "A download through a proxy keeps one connection.": "التنزيل عبر وكيل يبقى على اتصال واحد."
 }

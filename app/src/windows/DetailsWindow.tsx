@@ -45,6 +45,7 @@ export default function DetailsWindow({ id, simple }: { id: string; simple?: boo
   const history = details?.speedHistory.slice(-60) ?? [];
   const limit = limitDraft ?? item.speedLimit;
   const speed = progress?.speed ?? 0;
+  const networks = progress?.networks ?? [];
   const samples = history.length ? [...history.slice(0, -1), speed || history[history.length - 1]] : [];
   const avg = history.length ? history.reduce((a, b) => a + b, 0) / history.length : 0;
 
@@ -139,6 +140,17 @@ export default function DetailsWindow({ id, simple }: { id: string; simple?: boo
           {isTorrent ? <PieceMap pieces={pieces} /> : <FileMap segments={segments} size={item.size ?? 0} unit={unit} />}
           <span className="tnum">{isTorrent ? (pieces ? t("Pieces {done} / {total}", { done: pieces.done, total: pieces.total }) : "—") : t("{count} segments", { count: segments.length })}</span>
         </div>
+        {networks.length > 0 && (
+          <div className="netrow">
+            <span className="netrow__k">{t("Networks")}</span>
+            {networks.map((n) => (
+              <span key={n.id} className="netchip" title={`${n.name} · ${formatBytes(n.downloaded)}`}>
+                <span className="netchip__name ellipsis">{n.name}</span>
+                <span className="netchip__speed tnum">{formatSpeed(n.speed)}</span>
+              </span>
+            ))}
+          </div>
+        )}
         {status === "failed" && item.error && (
           <div className="banner banner--danger">
             <Icon name="status-error" size={16} />

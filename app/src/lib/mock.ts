@@ -13,6 +13,7 @@ import type {
   DownloadItem,
   GrabberProject,
   ItemDetails,
+  NetworkStatus,
   Progress,
   Queue,
   SegmentInfo,
@@ -170,6 +171,7 @@ const settings: Settings = {
   appearance: { theme: (demoParam("theme") as "dark" | "light" | null) ?? "system", accent: "prism", density: demoParam("density") === "compact" ? "compact" : "comfortable", motion: "system", reduceTransparency: false, windowMaterial: false, visibleColumns: ["name", "size", "status", "progress", "speed", "eta", "added"], compactView: demoParam("compact") === "1", showCategories: true },
   downloads: { defaultDir: "C:\\Users\\you\\Downloads", useCategoryFolders: true, defaultConnections: 8, maxConnections: 32, conflict: "ask", maxRetries: 20, maxSimultaneous: 0, speedLimit: 5 * MB, speedLimiterEnabled: false, verifyChecksums: true, autoStart: true, useServerTimestamp: false },
   connection: { userAgent: "", connectTimeoutSecs: 15, readTimeoutSecs: 30, httpVersion: "http1", maxConnectionsPerHost: 0 },
+  networks: { enabled: true, selected: ["Wi-Fi", "Ethernet"] },
   proxy: { mode: "system", address: "", username: "", password: "", bypass: [] },
   capture: { enabled: true, extensions: ["zip", "rar", "7z", "exe", "msi", "iso", "mp4", "mkv", "mp3", "pdf"], mimeTypes: ["application/octet-stream"], excludedSites: ["*.update.microsoft.com"], minSizeKb: 0, bypassKey: "alt", videoButton: true, videoMinDurationSecs: 0 },
   sounds: { enabled: true, onComplete: true, onFailed: true, onQueueDone: true, volume: 0.6, completeSound: "classic", customComplete: "", customFailed: "", customQueue: "" },
@@ -183,6 +185,13 @@ const settings: Settings = {
   lastSeenVersion: (typeof location === "undefined" ? null : new URLSearchParams(location.search).get("lastseen")) ?? "1.2.11",
   onboardingDone: typeof location === "undefined" || !new URLSearchParams(location.search).has("onboarding"),
 };
+
+/** The demo machine's connections; Settings picks which ones downloads use. */
+const DEMO_NETWORKS: NetworkStatus[] = [
+  { id: "Wi-Fi", name: "Wi-Fi", kind: "wifi", addresses: ["192.168.1.24"], selected: true },
+  { id: "Ethernet", name: "Ethernet", kind: "ethernet", addresses: ["10.0.0.7"], selected: true },
+  { id: "Phone", name: "Phone (USB tethering)", kind: "usb", addresses: ["192.168.42.129"], selected: false },
+];
 
 const grabberProjects: GrabberProject[] = [
   {
@@ -233,6 +242,7 @@ function partMark(secs: number): string {
 
 function tick() {
   const progress: Progress[] = [];
+  const nets = settings.networks.enabled ? DEMO_NETWORKS.filter((n) => settings.networks.selected.includes(n.id)) : [];
   for (const item of Object.values(items)) {
     if (!["downloading", "connecting", "processing"].includes(item.status)) continue;
     const part = partSizes[item.id];
@@ -265,6 +275,13 @@ function tick() {
       connections: part ? 0 : segs.filter((s) => s.state === "active").length,
       detail: item.status === "processing" ? "Muxing video and audio" : null,
       fraction: part ? item.downloaded / part : undefined,
+      networks:
+        nets.length > 0
+          ? nets.map((n, i) => {
+              const share = i === 0 ? 0.6 : 0.4 / Math.max(1, nets.length - 1);
+              return { id: n.id, name: n.name, kind: n.kind, downloaded: Math.round(item.downloaded * share), speed: Math.round(speed * share) };
+            })
+          : undefined,
     });
     // Loop demo items so screenshots always show activity.
     if (item.downloaded >= size) {
@@ -687,6 +704,7 @@ const commands: Record<string, (args: Record<string, unknown>) => unknown> = {
     emit({ type: "settingsChanged", payload: settings });
     return settings.downloads.speedLimiterEnabled;
   },
+  networks: () => DEMO_NETWORKS.map((n) => ({ ...n, selected: settings.networks.selected.includes(n.id) })),
   add_url: ({ args }) => {
     const c = demoCapture((args as { url: string }).url);
     captures[c.id] = c;

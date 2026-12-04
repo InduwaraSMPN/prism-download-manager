@@ -1295,5 +1295,18 @@
   "Prism and its browser extension speak Japanese.": "Prism ve tarayıcı uzantısı artık Japonca konuşuyor.",
   "AI agents and the command line, Start all, selecting by dragging and Japanese.": "Yapay zekâ ajanları ve komut satırı, Tümünü başlat, sürükleyerek seçme ve Japonca.",
   "Set it up": "Ayarlayın",
-  "Stops the download and closes this window. It stays in the list, to resume or delete it there.": "İndirmeyi durdurur ve bu pencereyi kapatır. İndirme listede kalır; oradan sürdürebilir veya silebilirsiniz."
+  "Stops the download and closes this window. It stays in the list, to resume or delete it there.": "İndirmeyi durdurur ve bu pencereyi kapatır. İndirme listede kalır; oradan sürdürebilir veya silebilirsiniz.",
+  "Networks": "Ağlar",
+  "Download over Wi-Fi, Ethernet and a tethered phone at the same time — Prism spreads each download's connections over the networks you pick.": "Wi-Fi, Ethernet ve bağlı bir telefon üzerinden aynı anda indirin — Prism her indirmenin bağlantılarını seçtiğiniz ağlara dağıtır.",
+  "Download over several networks": "Birden çok ağ üzerinden indir",
+  "New downloads share their connections between the selected networks": "Yeni indirmeler bağlantılarını seçilen ağlara dağıtır",
+  "Wi-Fi": "Wi-Fi",
+  "Ethernet": "Ethernet",
+  "USB tethering": "USB bağlantı paylaşımı",
+  "Virtual": "Sanal",
+  "Refresh": "Yenile",
+  "Looking for networks…": "Ağlar aranıyor…",
+  "No network connections found": "Ağ bağlantısı bulunamadı",
+  "Look for networks again": "Ağları yeniden ara",
+  "A download through a proxy keeps one connection.": "Proxy üzerinden bir indirme tek bağlantıda kalır."
 }

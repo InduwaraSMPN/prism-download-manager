@@ -1271,5 +1271,18 @@
   "Prism and its browser extension speak Japanese.": "Prism dan ekstensi browsernya kini berbahasa Jepang.",
   "AI agents and the command line, Start all, selecting by dragging and Japanese.": "Agen AI dan baris perintah, Mulai semua, pilih dengan menyeret, dan bahasa Jepang.",
   "Set it up": "Atur sekarang",
-  "Stops the download and closes this window. It stays in the list, to resume or delete it there.": "Menghentikan unduhan dan menutup jendela ini. Unduhan tetap ada di daftar, tempat Anda dapat melanjutkan atau menghapusnya."
+  "Stops the download and closes this window. It stays in the list, to resume or delete it there.": "Menghentikan unduhan dan menutup jendela ini. Unduhan tetap ada di daftar, tempat Anda dapat melanjutkan atau menghapusnya.",
+  "Networks": "Jaringan",
+  "Download over Wi-Fi, Ethernet and a tethered phone at the same time — Prism spreads each download's connections over the networks you pick.": "Unduh lewat Wi-Fi, Ethernet, dan ponsel yang tersambung sekaligus — Prism membagi koneksi setiap unduhan ke jaringan yang Anda pilih.",
+  "Download over several networks": "Unduh lewat beberapa jaringan",
+  "New downloads share their connections between the selected networks": "Unduhan baru membagi koneksinya di antara jaringan yang dipilih",
+  "Wi-Fi": "Wi-Fi",
+  "Ethernet": "Ethernet",
+  "USB tethering": "Tethering USB",
+  "Virtual": "Virtual",
+  "Refresh": "Segarkan",
+  "Looking for networks…": "Mencari jaringan…",
+  "No network connections found": "Tidak ada koneksi jaringan ditemukan",
+  "Look for networks again": "Cari jaringan lagi",
+  "A download through a proxy keeps one connection.": "Unduhan lewat proxy tetap memakai satu koneksi."
 }
