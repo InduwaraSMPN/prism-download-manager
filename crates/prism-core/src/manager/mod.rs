@@ -433,6 +433,32 @@ impl Core {
         Ok(on)
     }
 
+    /// The machine's active network interfaces, with the user's selection. Empty when the OS
+    /// cannot list them.
+    pub fn networks(&self) -> Vec<NetworkStatus> {
+        let selected = self.settings().networks.selected;
+        self.0
+            .engine
+            .networks()
+            .unwrap_or_default()
+            .into_iter()
+            .map(|iface| NetworkStatus {
+                selected: selected.iter().any(|id| id == &iface.id),
+                id: iface.id,
+                name: iface.display_name,
+                kind: jobs::network_kind_name(iface.kind),
+                addresses: iface
+                    .addresses
+                    .iter()
+                    .map(|a| match a.prefix {
+                        Some(prefix) => format!("{}/{}", a.address, prefix),
+                        None => a.address.to_string(),
+                    })
+                    .collect(),
+            })
+            .collect()
+    }
+
     // ----- item mutation helpers -------------------------------------------------------------
 
     /// Mutate an item, persist it and broadcast the change.

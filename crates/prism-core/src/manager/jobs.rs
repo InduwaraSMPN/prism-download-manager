@@ -124,6 +124,17 @@ impl Job {
                     connections: s.active_connections,
                     detail,
                     fraction: None,
+                    networks: s
+                        .networks
+                        .iter()
+                        .map(|n| NetworkProgress {
+                            id: n.id.clone(),
+                            name: n.name.clone(),
+                            kind: network_kind_name(n.kind),
+                            downloaded: n.downloaded,
+                            speed: n.speed,
+                        })
+                        .collect(),
                 }
             }
             Job::Video(j) => j.progress(item),
@@ -221,6 +232,18 @@ impl Job {
     }
 }
 
+/// The UI's name for a network kind.
+pub(crate) fn network_kind_name(kind: prism_engine::NetworkKind) -> String {
+    match kind {
+        prism_engine::NetworkKind::Wifi => "wifi",
+        prism_engine::NetworkKind::Ethernet => "ethernet",
+        prism_engine::NetworkKind::Usb => "usb",
+        prism_engine::NetworkKind::Bridge => "bridge",
+        prism_engine::NetworkKind::Other => "other",
+    }
+    .into()
+}
+
 fn segment_info(s: &prism_engine::SegmentView) -> SegmentInfo {
     SegmentInfo {
         start: s.start,
@@ -287,6 +310,20 @@ pub(crate) fn proxy_config(s: &Settings) -> ProxyConfig {
         },
         _ => ProxyConfig::System,
     }
+}
+
+/// Spreads the download over the networks picked in Settings. A proxy already picks the route,
+/// so a proxied download keeps one connection.
+fn apply_networks(req: &mut DownloadRequest, s: &Settings) {
+    let proxied = matches!(
+        req.proxy,
+        Some(ProxyConfig::Http { .. } | ProxyConfig::Socks5 { .. })
+    );
+    req.networks = if s.networks.enabled && !proxied {
+        s.networks.selected.clone()
+    } else {
+        Vec::new()
+    };
 }
 
 fn proxy_url(s: &Settings) -> Option<String> {
@@ -601,6 +638,7 @@ fn build_request(item: &DownloadItem, settings: &Settings) -> Result<DownloadReq
     req.connections = item.connections.max(1);
     req.speed_limit = item.speed_limit;
     req.proxy = Some(proxy_config(settings));
+    apply_networks(&mut req, settings);
     req.http = http_preference(settings);
     req.max_retries = Some(settings.downloads.max_retries);
     req.use_server_timestamp = settings.downloads.use_server_timestamp;
@@ -855,6 +893,7 @@ impl VideoJob {
             connections: conns,
             detail: st.detail.clone(),
             fraction,
+            networks: Vec::new(),
         }
     }
 
@@ -1637,6 +1676,7 @@ impl TorrentJob {
                     _ => format!("{} peers", p.peers),
                 }),
                 fraction: None,
+                networks: Vec::new(),
             },
             None => Progress {
                 id: item.id.clone(),
@@ -2163,6 +2203,33 @@ mod tests {
         );
         s.proxy.mode = ProxyMode::None;
         assert_eq!(proxy_config(&s), ProxyConfig::None);
+    }
+
+    #[test]
+    fn networks_are_applied_unless_a_proxy_picks_the_route() {
+        let mut s = Settings::default();
+        s.networks.enabled = true;
+        s.networks.selected = vec!["Wi-Fi".into()];
+        let url = Url::parse("https://example.com/a.bin").unwrap();
+        let mut req = DownloadRequest::new(url, "C:\\tmp");
+        req.proxy = Some(ProxyConfig::None);
+        apply_networks(&mut req, &s);
+        assert_eq!(req.networks, vec!["Wi-Fi".to_string()]);
+
+        // A proxy already picks the route.
+        req.proxy = Some(ProxyConfig::Http {
+            url: "http://proxy:3128".into(),
+            username: None,
+            password: None,
+        });
+        apply_networks(&mut req, &s);
+        assert!(req.networks.is_empty());
+
+        // Turned off: a resumed download goes back to the default route.
+        s.networks.enabled = false;
+        req.proxy = Some(ProxyConfig::None);
+        apply_networks(&mut req, &s);
+        assert!(req.networks.is_empty());
     }
 
     #[test]

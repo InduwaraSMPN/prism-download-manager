@@ -15,6 +15,7 @@ pub struct Settings {
     pub appearance: Appearance,
     pub downloads: Downloads,
     pub connection: Connection,
+    pub networks: Networks,
     pub proxy: Proxy,
     pub capture: Capture,
     pub sounds: Sounds,
@@ -324,6 +325,17 @@ impl Default for Connection {
             torrent_trackers: Vec::new(),
         }
     }
+}
+
+/// Downloading over several internet connections at once (Wi-Fi + Ethernet + a tethered phone).
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
+#[serde(default, rename_all = "camelCase")]
+pub struct Networks {
+    /// Spread new downloads over the selected networks.
+    pub enabled: bool,
+    /// Interface ids to use (see `Core::networks`); empty = none. A download through a proxy
+    /// keeps one connection.
+    pub selected: Vec<String>,
 }
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Default)]

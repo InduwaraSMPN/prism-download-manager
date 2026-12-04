@@ -207,6 +207,37 @@ pub struct Progress {
     /// ffmpeg): the bar follows it instead of `downloaded / size`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fraction: Option<f64>,
+    /// Per-network progress when the download is spread over several connections.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub networks: Vec<NetworkProgress>,
+}
+
+/// One network's part of a download (only when it uses several).
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct NetworkProgress {
+    pub id: String,
+    pub name: String,
+    /// `wifi`, `ethernet`, `usb`, `bridge` or `other`.
+    pub kind: String,
+    /// Bytes it delivered in this run.
+    pub downloaded: u64,
+    /// Its speed in bytes/s.
+    pub speed: u64,
+}
+
+/// A network interface that downloads can be spread over.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct NetworkStatus {
+    pub id: String,
+    pub name: String,
+    /// `wifi`, `ethernet`, `usb`, `bridge` or `other`.
+    pub kind: String,
+    /// Its addresses as text (`192.168.1.10/24`).
+    pub addresses: Vec<String>,
+    /// Whether the user picked it in Settings › Networks.
+    pub selected: bool,
 }
 
 /// Segment layout for the details window visualization.
